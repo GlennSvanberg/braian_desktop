@@ -11,16 +11,16 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ShellRouteRouteImport } from './routes/_shell/route'
 import { Route as ShellIndexRouteImport } from './routes/_shell/index'
-import { Route as ShellSettingsRouteImport } from './routes/_shell/settings'
-import { Route as ShellDashboardRouteImport } from './routes/_shell/dashboard'
 import { Route as ShellConnectionsRouteImport } from './routes/_shell/connections'
-import { Route as ShellUserIndexRouteImport } from './routes/_shell/user.index'
+import { Route as ShellDashboardRouteImport } from './routes/_shell/dashboard'
+import { Route as ShellSettingsRouteImport } from './routes/_shell/settings'
+import { Route as ShellChatConversationIdRouteImport } from './routes/_shell/chat.$conversationId'
+import { Route as ShellChatNewRouteImport } from './routes/_shell/chat.new'
 import { Route as ShellDocsIndexRouteImport } from './routes/_shell/docs.index'
 import { Route as ShellDocsSlugRouteImport } from './routes/_shell/docs.$slug'
-import { Route as ShellChatNewRouteImport } from './routes/_shell/chat.new'
-import { Route as ShellChatConversationIdRouteImport } from './routes/_shell/chat.$conversationId'
-import { Route as ShellWorkspaceWorkspaceIdWebappRouteImport } from './routes/_shell/workspace.$workspaceId.webapp'
+import { Route as ShellUserIndexRouteImport } from './routes/_shell/user.index'
 import { Route as ShellWorkspaceWorkspaceIdSettingsRouteImport } from './routes/_shell/workspace.$workspaceId.settings'
+import { Route as ShellWorkspaceWorkspaceIdWebappRouteImport } from './routes/_shell/workspace.$workspaceId.webapp'
 import { Route as ShellWorkspaceWorkspaceIdWebappSettingsRouteImport } from './routes/_shell/workspace.$workspaceId.webapp.settings'
 
 const ShellRouteRoute = ShellRouteRouteImport.update({
@@ -32,9 +32,9 @@ const ShellIndexRoute = ShellIndexRouteImport.update({
   path: '/',
   getParentRoute: () => ShellRouteRoute,
 } as any)
-const ShellSettingsRoute = ShellSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
+const ShellConnectionsRoute = ShellConnectionsRouteImport.update({
+  id: '/connections',
+  path: '/connections',
   getParentRoute: () => ShellRouteRoute,
 } as any)
 const ShellDashboardRoute = ShellDashboardRouteImport.update({
@@ -42,14 +42,19 @@ const ShellDashboardRoute = ShellDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => ShellRouteRoute,
 } as any)
-const ShellConnectionsRoute = ShellConnectionsRouteImport.update({
-  id: '/connections',
-  path: '/connections',
+const ShellSettingsRoute = ShellSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => ShellRouteRoute,
 } as any)
-const ShellUserIndexRoute = ShellUserIndexRouteImport.update({
-  id: '/user/',
-  path: '/user/',
+const ShellChatConversationIdRoute = ShellChatConversationIdRouteImport.update({
+  id: '/chat/$conversationId',
+  path: '/chat/$conversationId',
+  getParentRoute: () => ShellRouteRoute,
+} as any)
+const ShellChatNewRoute = ShellChatNewRouteImport.update({
+  id: '/chat/new',
+  path: '/chat/new',
   getParentRoute: () => ShellRouteRoute,
 } as any)
 const ShellDocsIndexRoute = ShellDocsIndexRouteImport.update({
@@ -62,26 +67,21 @@ const ShellDocsSlugRoute = ShellDocsSlugRouteImport.update({
   path: '/docs/$slug',
   getParentRoute: () => ShellRouteRoute,
 } as any)
-const ShellChatNewRoute = ShellChatNewRouteImport.update({
-  id: '/chat/new',
-  path: '/chat/new',
+const ShellUserIndexRoute = ShellUserIndexRouteImport.update({
+  id: '/user/',
+  path: '/user/',
   getParentRoute: () => ShellRouteRoute,
 } as any)
-const ShellChatConversationIdRoute = ShellChatConversationIdRouteImport.update({
-  id: '/chat/$conversationId',
-  path: '/chat/$conversationId',
-  getParentRoute: () => ShellRouteRoute,
-} as any)
-const ShellWorkspaceWorkspaceIdWebappRoute =
-  ShellWorkspaceWorkspaceIdWebappRouteImport.update({
-    id: '/workspace/$workspaceId/webapp',
-    path: '/workspace/$workspaceId/webapp',
-    getParentRoute: () => ShellRouteRoute,
-  } as any)
 const ShellWorkspaceWorkspaceIdSettingsRoute =
   ShellWorkspaceWorkspaceIdSettingsRouteImport.update({
     id: '/workspace/$workspaceId/settings',
     path: '/workspace/$workspaceId/settings',
+    getParentRoute: () => ShellRouteRoute,
+  } as any)
+const ShellWorkspaceWorkspaceIdWebappRoute =
+  ShellWorkspaceWorkspaceIdWebappRouteImport.update({
+    id: '/workspace/$workspaceId/webapp',
+    path: '/workspace/$workspaceId/webapp',
     getParentRoute: () => ShellRouteRoute,
   } as any)
 const ShellWorkspaceWorkspaceIdWebappSettingsRoute =
@@ -201,11 +201,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellIndexRouteImport
       parentRoute: typeof ShellRouteRoute
     }
-    '/_shell/settings': {
-      id: '/_shell/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof ShellSettingsRouteImport
+    '/_shell/connections': {
+      id: '/_shell/connections'
+      path: '/connections'
+      fullPath: '/connections'
+      preLoaderRoute: typeof ShellConnectionsRouteImport
       parentRoute: typeof ShellRouteRoute
     }
     '/_shell/dashboard': {
@@ -215,18 +215,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellDashboardRouteImport
       parentRoute: typeof ShellRouteRoute
     }
-    '/_shell/connections': {
-      id: '/_shell/connections'
-      path: '/connections'
-      fullPath: '/connections'
-      preLoaderRoute: typeof ShellConnectionsRouteImport
+    '/_shell/settings': {
+      id: '/_shell/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof ShellSettingsRouteImport
       parentRoute: typeof ShellRouteRoute
     }
-    '/_shell/user/': {
-      id: '/_shell/user/'
-      path: '/user'
-      fullPath: '/user/'
-      preLoaderRoute: typeof ShellUserIndexRouteImport
+    '/_shell/chat/$conversationId': {
+      id: '/_shell/chat/$conversationId'
+      path: '/chat/$conversationId'
+      fullPath: '/chat/$conversationId'
+      preLoaderRoute: typeof ShellChatConversationIdRouteImport
+      parentRoute: typeof ShellRouteRoute
+    }
+    '/_shell/chat/new': {
+      id: '/_shell/chat/new'
+      path: '/chat/new'
+      fullPath: '/chat/new'
+      preLoaderRoute: typeof ShellChatNewRouteImport
       parentRoute: typeof ShellRouteRoute
     }
     '/_shell/docs/': {
@@ -243,25 +250,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellDocsSlugRouteImport
       parentRoute: typeof ShellRouteRoute
     }
-    '/_shell/chat/new': {
-      id: '/_shell/chat/new'
-      path: '/chat/new'
-      fullPath: '/chat/new'
-      preLoaderRoute: typeof ShellChatNewRouteImport
-      parentRoute: typeof ShellRouteRoute
-    }
-    '/_shell/chat/$conversationId': {
-      id: '/_shell/chat/$conversationId'
-      path: '/chat/$conversationId'
-      fullPath: '/chat/$conversationId'
-      preLoaderRoute: typeof ShellChatConversationIdRouteImport
-      parentRoute: typeof ShellRouteRoute
-    }
-    '/_shell/workspace/$workspaceId/webapp': {
-      id: '/_shell/workspace/$workspaceId/webapp'
-      path: '/workspace/$workspaceId/webapp'
-      fullPath: '/workspace/$workspaceId/webapp'
-      preLoaderRoute: typeof ShellWorkspaceWorkspaceIdWebappRouteImport
+    '/_shell/user/': {
+      id: '/_shell/user/'
+      path: '/user'
+      fullPath: '/user/'
+      preLoaderRoute: typeof ShellUserIndexRouteImport
       parentRoute: typeof ShellRouteRoute
     }
     '/_shell/workspace/$workspaceId/settings': {
@@ -269,6 +262,13 @@ declare module '@tanstack/react-router' {
       path: '/workspace/$workspaceId/settings'
       fullPath: '/workspace/$workspaceId/settings'
       preLoaderRoute: typeof ShellWorkspaceWorkspaceIdSettingsRouteImport
+      parentRoute: typeof ShellRouteRoute
+    }
+    '/_shell/workspace/$workspaceId/webapp': {
+      id: '/_shell/workspace/$workspaceId/webapp'
+      path: '/workspace/$workspaceId/webapp'
+      fullPath: '/workspace/$workspaceId/webapp'
+      preLoaderRoute: typeof ShellWorkspaceWorkspaceIdWebappRouteImport
       parentRoute: typeof ShellRouteRoute
     }
     '/_shell/workspace/$workspaceId/webapp/settings': {
